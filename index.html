@@ -9,7 +9,7 @@ let installPrompt=null;function refreshInstall(){const b=document.getElementById
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 const app = initializeApp({apiKey:"AIzaSyDx7_s3tXTKU8p8I1KGf3Y_J4yURV5x-ks",authDomain:"meliodas-mobile.firebaseapp.com",projectId:"meliodas-mobile",storageBucket:"meliodas-mobile.firebasestorage.app",messagingSenderId:"958461964011",appId:"1:958461964011:web:1ad48a2f32958f51a3d8ae",databaseURL:"https://meliodas-mobile-default-rtdb.firebaseio.com"});
-const auth=getAuth(app); const allowed='q4daqVCJQIMVBPFCnsC4DMG1j';
+const auth=getAuth(app); const allowed='q4daqVCJQIMVBPFCnsC4DMG1jnf2';
 window.login=async()=>{const b=document.getElementById('loginButton'),m=document.getElementById('loginMessage');b.disabled=true;m.textContent='Verificando acesso...';try{const result=await signInWithEmailAndPassword(auth,document.getElementById('email').value.trim(),document.getElementById('password').value);if(result.user.uid!==allowed){await signOut(auth);throw Error('Acesso não autorizado');}}catch(e){const msg=document.getElementById('loginMessage');if(msg)msg.textContent='Não foi possível entrar. Confira os dados e a conexão.';}finally{const btn=document.getElementById('loginButton');if(btn)btn.disabled=false;}};
 window.logout=async()=>{try{await signOut(auth)}catch(e){alert('Não foi possível sair. Tente novamente.')}};
 onAuthStateChanged(auth,user=>{window.authenticated=!!user&&user.uid===allowed;if(window.authenticated){if(page==='login')go('home')}else{go('login');if(user)signOut(auth).catch(()=>{});}});
